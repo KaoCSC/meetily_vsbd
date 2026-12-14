@@ -199,9 +199,6 @@ importers:
       tailwindcss-animate:
         specifier: ^1.0.7
         version: 1.0.7(tailwindcss@3.4.19)
-      zod:
-        specifier: ^3.25.71
-        version: 3.25.76
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3

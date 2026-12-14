@@ -24,3 +24,10 @@ overrides:
   cross-spawn: 7.1.1
   source-map-js: 1.2.2
   follow-redirects: 1.16.2
+auditConfig:
+  ignoreGhsas:
+    # zod <4.6.6: memory exhaustion validating oversized constrained collections.
+    # Only reachable through @blocknote/shadcn 0.36.0, which requires zod ^3; the
+    # app does not import zod itself. Remove when @blocknote/* is upgraded (0.57+
+    # drops zod). Revisit by 2027-03-31.
+    - GHSA-mrhx-c7xc-m3w5
