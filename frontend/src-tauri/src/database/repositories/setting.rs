@@ -79,6 +79,8 @@ impl SettingsRepository {
             ));
         }
 
+        // Column names come only from this fixed match (no user input reaches the SQL text),
+        // so the format!-built queries below are wrapped in AssertSqlSafe for sqlx 0.9.
         let api_key_column = match provider {
             "openai" => "openaiApiKey",
             "claude" => "anthropicApiKey",
@@ -102,7 +104,7 @@ impl SettingsRepository {
             "#,
             api_key_column, api_key_column
         );
-        sqlx::query(&query).bind(api_key).execute(pool).await?;
+        sqlx::query(sqlx::AssertSqlSafe(query)).bind(api_key).execute(pool).await?;
 
         Ok(())
     }
@@ -135,7 +137,7 @@ impl SettingsRepository {
             "SELECT {} FROM settings WHERE id = '1' LIMIT 1",
             api_key_column
         );
-        let api_key = sqlx::query_scalar(&query).fetch_optional(pool).await?;
+        let api_key = sqlx::query_scalar(sqlx::AssertSqlSafe(query)).fetch_optional(pool).await?;
         Ok(api_key)
     }
 
@@ -200,7 +202,7 @@ impl SettingsRepository {
             "#,
             api_key_column, crate::config::DEFAULT_PARAKEET_MODEL, api_key_column
         );
-        sqlx::query(&query).bind(api_key).execute(pool).await?;
+        sqlx::query(sqlx::AssertSqlSafe(query)).bind(api_key).execute(pool).await?;
 
         Ok(())
     }
@@ -227,7 +229,7 @@ impl SettingsRepository {
             "SELECT {} FROM transcript_settings WHERE id = '1' LIMIT 1",
             api_key_column
         );
-        let api_key = sqlx::query_scalar(&query).fetch_optional(pool).await?;
+        let api_key = sqlx::query_scalar(sqlx::AssertSqlSafe(query)).fetch_optional(pool).await?;
         Ok(api_key)
     }
 
@@ -261,7 +263,7 @@ impl SettingsRepository {
             "UPDATE settings SET {} = NULL WHERE id = '1'",
             api_key_column
         );
-        sqlx::query(&query).execute(pool).await?;
+        sqlx::query(sqlx::AssertSqlSafe(query)).execute(pool).await?;
 
         Ok(())
     }

@@ -118,9 +118,8 @@ impl AnalyticsClient {
             }
         }
         
-        if let Err(e) = client.capture(event).await {
-            eprintln!("Failed to identify user: {}", e);
-        }
+        // posthog-rs 0.33: capture() only queues the event; delivery errors are not reported.
+        client.capture(event);
         
         Ok(())
     }
@@ -161,9 +160,8 @@ impl AnalyticsClient {
             }
         }
         
-        if let Err(e) = client.capture(event).await {
-            log::warn!("Failed to track event {}: {}", event_name, e);
-        }
+        // posthog-rs 0.33: capture() only queues the event; delivery errors are not reported.
+        client.capture(event);
         
         Ok(())
     }
@@ -444,9 +442,8 @@ impl AnalyticsClient {
             }
         }
         
-        if let Err(e) = client.capture(event).await {
-            eprintln!("Failed to set user properties: {}", e);
-        }
+        // posthog-rs 0.33: capture() only queues the event; delivery errors are not reported.
+        client.capture(event);
         
         Ok(())
     }
